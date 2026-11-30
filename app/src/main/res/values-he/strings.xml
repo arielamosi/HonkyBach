@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">אבידות ומציאות</string>
+
+    <!-- Screen titles -->
+    <string name="items_list_title">אבידות ומציאות</string>
+    <string name="new_item_title">פריט חדש</string>
+    <string name="item_details_title">פרטי פריט</string>
+    <string name="edit_item_title">עריכת פריט</string>
+
+    <!-- Actions & navigation -->
+    <string name="action_back">חזרה</string>
+    <string name="action_add_item">דיווח על פריט חדש</string>
+    <string name="action_save">שמירה</string>
+    <string name="action_cancel">ביטול</string>
+    <string name="action_edit">עריכה</string>
+    <string name="action_delete">מחיקה</string>
+
+    <!-- Item fields -->
+    <string name="field_title">כותרת</string>
+    <string name="field_id">מזהה פריט</string>
+    <string name="field_phone">טלפון ליצירת קשר</string>
+    <string name="field_location">מיקום</string>
+    <string name="field_returned">הוחזר לבעלים</string>
+    <string name="label_id_prefix">מזהה: %1$s</string>
+    <string name="label_not_provided">לא צוין</string>
+
+    <!-- Status -->
+    <string name="status_returned">הוחזר</string>
+    <string name="status_open">טרם הוחזר</string>
+    <string name="cd_item_picture">תמונת פריט</string>
+    <string name="cd_returned_checkbox">שינוי סטטוס החזרה עבור %1$s</string>
+
+    <!-- Empty & error states -->
+    <string name="empty_list_title">אין פריטים מדווחים</string>
+    <string name="empty_list_subtitle">לחצו על + כדי לדווח על פריט שאבד או נמצא.</string>
+    <string name="item_not_found_message">הפריט המבוקש לא נמצא.</string>
+    <string name="error_blank_title">יש להזין כותרת לפריט.</string>
+    <string name="error_blank_id">יש להזין מזהה לפריט.</string>
+    <string name="error_duplicate_id">כבר קיים פריט עם מזהה זה.</string>
+    <string name="error_item_not_found">הפריט כבר אינו קיים.</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_dialog_title">למחוק את הפריט?</string>
+    <string name="delete_dialog_message">להסיר את "%1$s" מהלוח? לא ניתן לבטל פעולה זו.</string>
+</resources>
