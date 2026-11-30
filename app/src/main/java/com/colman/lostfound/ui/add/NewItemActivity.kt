@@ -13,7 +13,8 @@ import androidx.compose.runtime.setValue
 import com.colman.lostfound.lostFoundRepository
 import com.colman.lostfound.model.LostFoundItem
 import com.colman.lostfound.model.RepositoryResult
-import com.colman.lostfound.ui.components.errorMessageResId
+import com.colman.lostfound.ui.components.FormError
+import com.colman.lostfound.ui.components.toFormError
 import com.colman.lostfound.ui.theme.LostFoundTheme
 
 class NewItemActivity : ComponentActivity() {
@@ -29,7 +30,7 @@ class NewItemActivity : ComponentActivity() {
                 var phone by rememberSaveable { mutableStateOf("") }
                 var location by rememberSaveable { mutableStateOf("") }
                 var isReturned by rememberSaveable { mutableStateOf(false) }
-                var errorMessageResId by rememberSaveable { mutableStateOf<Int?>(null) }
+                var formError by rememberSaveable { mutableStateOf<FormError?>(null) }
 
                 NewItemScreen(
                     title = title,
@@ -37,14 +38,16 @@ class NewItemActivity : ComponentActivity() {
                     phone = phone,
                     location = location,
                     isReturned = isReturned,
-                    errorMessageResId = errorMessageResId,
+                    formError = formError,
                     onTitleChange = {
                         title = it
-                        errorMessageResId = null
+                        if (formError == FormError.BlankTitle) formError = null
                     },
                     onIdChange = {
                         id = it
-                        errorMessageResId = null
+                        if (formError == FormError.BlankId || formError == FormError.DuplicateId) {
+                            formError = null
+                        }
                     },
                     onPhoneChange = { phone = it },
                     onLocationChange = { location = it },
@@ -61,7 +64,7 @@ class NewItemActivity : ComponentActivity() {
                         if (result == RepositoryResult.Success) {
                             finish()
                         } else {
-                            errorMessageResId = result.errorMessageResId()
+                            formError = result.toFormError()
                         }
                     },
                     onCancelClick = { finish() },

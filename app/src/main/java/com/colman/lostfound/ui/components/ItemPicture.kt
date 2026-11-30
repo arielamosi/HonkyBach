@@ -17,10 +17,11 @@ import com.colman.lostfound.R
 fun ItemPicture(
     size: Dp,
     modifier: Modifier = Modifier,
+    contentDescription: String? = stringResource(id = R.string.cd_item_picture),
 ) {
     Image(
         painter = painterResource(id = R.drawable.ic_item_placeholder),
-        contentDescription = stringResource(id = R.string.cd_item_picture),
+        contentDescription = contentDescription,
         contentScale = ContentScale.Crop,
         modifier = modifier
             .size(size)

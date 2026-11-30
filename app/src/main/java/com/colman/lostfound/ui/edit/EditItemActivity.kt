@@ -13,7 +13,8 @@ import androidx.compose.runtime.setValue
 import com.colman.lostfound.lostFoundRepository
 import com.colman.lostfound.model.LostFoundItem
 import com.colman.lostfound.model.RepositoryResult
-import com.colman.lostfound.ui.components.errorMessageResId
+import com.colman.lostfound.ui.components.FormError
+import com.colman.lostfound.ui.components.toFormError
 import com.colman.lostfound.ui.theme.LostFoundTheme
 
 class EditItemActivity : ComponentActivity() {
@@ -29,6 +30,8 @@ class EditItemActivity : ComponentActivity() {
             return
         }
 
+        val originalDisplayName = initialItem.title.ifBlank { originalItemId }
+
         setContent {
             LostFoundTheme {
                 var title by rememberSaveable { mutableStateOf(initialItem.title) }
@@ -36,7 +39,7 @@ class EditItemActivity : ComponentActivity() {
                 var phone by rememberSaveable { mutableStateOf(initialItem.phone) }
                 var location by rememberSaveable { mutableStateOf(initialItem.location) }
                 var isReturned by rememberSaveable { mutableStateOf(initialItem.isReturned) }
-                var errorMessageResId by rememberSaveable { mutableStateOf<Int?>(null) }
+                var formError by rememberSaveable { mutableStateOf<FormError?>(null) }
                 var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
 
                 EditItemScreen(
@@ -45,15 +48,18 @@ class EditItemActivity : ComponentActivity() {
                     phone = phone,
                     location = location,
                     isReturned = isReturned,
-                    errorMessageResId = errorMessageResId,
+                    originalDisplayName = originalDisplayName,
+                    formError = formError,
                     showDeleteDialog = showDeleteDialog,
                     onTitleChange = {
                         title = it
-                        errorMessageResId = null
+                        if (formError == FormError.BlankTitle) formError = null
                     },
                     onIdChange = {
                         id = it
-                        errorMessageResId = null
+                        if (formError == FormError.BlankId || formError == FormError.DuplicateId) {
+                            formError = null
+                        }
                     },
                     onPhoneChange = { phone = it },
                     onLocationChange = { location = it },
@@ -78,7 +84,7 @@ class EditItemActivity : ComponentActivity() {
                             setResult(RESULT_OK, resultIntent)
                             finish()
                         } else {
-                            errorMessageResId = result.errorMessageResId()
+                            formError = result.toFormError()
                         }
                     },
                     onCancelClick = { finish() },
@@ -92,7 +98,7 @@ class EditItemActivity : ComponentActivity() {
                             setResult(RESULT_OK, resultIntent)
                             finish()
                         } else {
-                            errorMessageResId = result.errorMessageResId()
+                            formError = result.toFormError()
                         }
                     },
                 )

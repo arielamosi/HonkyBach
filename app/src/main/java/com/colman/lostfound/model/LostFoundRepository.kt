@@ -18,49 +18,70 @@ class LostFoundRepository(
         val normalized = item.normalized()
         if (normalized.title.isEmpty()) return RepositoryResult.BlankTitle
         if (normalized.id.isEmpty()) return RepositoryResult.BlankId
-        if (_items.value.any { it.id == normalized.id }) return RepositoryResult.DuplicateId
 
-        _items.update { current -> listOf(normalized) + current }
-        return RepositoryResult.Success
+        var result: RepositoryResult = RepositoryResult.Success
+        _items.update { current ->
+            if (current.any { it.id == normalized.id }) {
+                result = RepositoryResult.DuplicateId
+                current
+            } else {
+                result = RepositoryResult.Success
+                listOf(normalized) + current
+            }
+        }
+        return result
     }
 
     fun update(originalId: String, updatedItem: LostFoundItem): RepositoryResult {
-        val current = _items.value
-        val existingIndex = current.indexOfFirst { it.id == originalId }
-        if (existingIndex == -1) return RepositoryResult.NotFound
-
         val normalized = updatedItem.normalized()
         if (normalized.title.isEmpty()) return RepositoryResult.BlankTitle
         if (normalized.id.isEmpty()) return RepositoryResult.BlankId
 
-        val idChanged = normalized.id != originalId
-        if (idChanged && current.any { it.id == normalized.id }) {
-            return RepositoryResult.DuplicateId
-        }
-
-        _items.update { list ->
-            list.mapIndexed { index, existing ->
-                if (index == existingIndex) normalized else existing
+        var result: RepositoryResult = RepositoryResult.Success
+        _items.update { current ->
+            if (current.none { it.id == originalId }) {
+                result = RepositoryResult.NotFound
+                current
+            } else if (normalized.id != originalId && current.any { it.id == normalized.id }) {
+                result = RepositoryResult.DuplicateId
+                current
+            } else {
+                result = RepositoryResult.Success
+                current.map { existing ->
+                    if (existing.id == originalId) normalized else existing
+                }
             }
         }
-        return RepositoryResult.Success
+        return result
     }
 
     fun toggleReturned(itemId: String): RepositoryResult {
-        if (_items.value.none { it.id == itemId }) return RepositoryResult.NotFound
-
+        var result: RepositoryResult = RepositoryResult.Success
         _items.update { current ->
-            current.map { item ->
-                if (item.id == itemId) item.copy(isReturned = !item.isReturned) else item
+            if (current.none { it.id == itemId }) {
+                result = RepositoryResult.NotFound
+                current
+            } else {
+                result = RepositoryResult.Success
+                current.map { item ->
+                    if (item.id == itemId) item.copy(isReturned = !item.isReturned) else item
+                }
             }
         }
-        return RepositoryResult.Success
+        return result
     }
 
     fun delete(itemId: String): RepositoryResult {
-        if (_items.value.none { it.id == itemId }) return RepositoryResult.NotFound
-
-        _items.update { current -> current.filterNot { it.id == itemId } }
-        return RepositoryResult.Success
+        var result: RepositoryResult = RepositoryResult.Success
+        _items.update { current ->
+            if (current.none { it.id == itemId }) {
+                result = RepositoryResult.NotFound
+                current
+            } else {
+                result = RepositoryResult.Success
+                current.filterNot { it.id == itemId }
+            }
+        }
+        return result
     }
 }

@@ -42,5 +42,5 @@
 
     <!-- Delete confirmation -->
     <string name="delete_dialog_title">Delete item?</string>
-    <string name="delete_dialog_message">Remove "%1$s" from the board? This cannot be undone.</string>
+    <string name="delete_dialog_message">Remove \"%1$s\" from the board? This cannot be undone.</string>
 </resources>

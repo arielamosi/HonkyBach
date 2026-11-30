@@ -1,7 +1,8 @@
 package com.colman.lostfound.ui.edit
 
-import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -18,6 +19,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.colman.lostfound.R
+import com.colman.lostfound.ui.components.FormError
 import com.colman.lostfound.ui.components.ItemFormContent
 import com.colman.lostfound.ui.theme.LostFoundTheme
 
@@ -29,7 +31,8 @@ fun EditItemScreen(
     phone: String,
     location: String,
     isReturned: Boolean,
-    @StringRes errorMessageResId: Int?,
+    originalDisplayName: String,
+    formError: FormError?,
     showDeleteDialog: Boolean,
     onTitleChange: (String) -> Unit,
     onIdChange: (String) -> Unit,
@@ -65,7 +68,7 @@ fun EditItemScreen(
             phone = phone,
             location = location,
             isReturned = isReturned,
-            errorMessageResId = errorMessageResId,
+            formError = formError,
             onTitleChange = onTitleChange,
             onIdChange = onIdChange,
             onPhoneChange = onPhoneChange,
@@ -73,8 +76,11 @@ fun EditItemScreen(
             onReturnedChange = onReturnedChange,
             onSaveClick = onSaveClick,
             onCancelClick = onCancelClick,
+            modifier = Modifier
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
+                .imePadding(),
             onDeleteClick = onDeleteRequest,
-            modifier = Modifier.padding(innerPadding),
         )
     }
 
@@ -83,7 +89,7 @@ fun EditItemScreen(
             onDismissRequest = onDeleteDismiss,
             title = { Text(stringResource(R.string.delete_dialog_title)) },
             text = {
-                Text(stringResource(R.string.delete_dialog_message, title.ifBlank { id }))
+                Text(stringResource(R.string.delete_dialog_message, originalDisplayName))
             },
             confirmButton = {
                 TextButton(onClick = onDeleteConfirm) {
@@ -112,7 +118,8 @@ private fun EditItemScreenPreview() {
             phone = "052-418-2910",
             location = "Library, 2nd Floor",
             isReturned = false,
-            errorMessageResId = null,
+            originalDisplayName = "Blue Insulated Water Bottle",
+            formError = null,
             showDeleteDialog = false,
             onTitleChange = {},
             onIdChange = {},

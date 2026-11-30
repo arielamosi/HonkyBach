@@ -1,16 +1,17 @@
 package com.colman.lostfound.ui.components
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -39,7 +41,7 @@ fun ItemFormContent(
     phone: String,
     location: String,
     isReturned: Boolean,
-    @StringRes errorMessageResId: Int?,
+    formError: FormError?,
     onTitleChange: (String) -> Unit,
     onIdChange: (String) -> Unit,
     onPhoneChange: (String) -> Unit,
@@ -47,9 +49,12 @@ fun ItemFormContent(
     onReturnedChange: (Boolean) -> Unit,
     onSaveClick: () -> Unit,
     onCancelClick: () -> Unit,
-    onDeleteClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    onDeleteClick: (() -> Unit)? = null,
 ) {
+    val titleError = formError?.takeIf { it == FormError.BlankTitle }
+    val idError = formError?.takeIf { it == FormError.BlankId || it == FormError.DuplicateId }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -65,7 +70,10 @@ fun ItemFormContent(
             onValueChange = onTitleChange,
             label = { Text(stringResource(R.string.field_title)) },
             singleLine = true,
-            isError = errorMessageResId == R.string.error_blank_title,
+            isError = titleError != null,
+            supportingText = titleError?.let { error ->
+                { Text(stringResource(error.messageResId())) }
+            },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -75,8 +83,10 @@ fun ItemFormContent(
             onValueChange = onIdChange,
             label = { Text(stringResource(R.string.field_id)) },
             singleLine = true,
-            isError = errorMessageResId == R.string.error_blank_id ||
-                errorMessageResId == R.string.error_duplicate_id,
+            isError = idError != null,
+            supportingText = idError?.let { error ->
+                { Text(stringResource(error.messageResId())) }
+            },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
             modifier = Modifier.fillMaxWidth(),
         )
@@ -105,8 +115,14 @@ fun ItemFormContent(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(role = Role.Checkbox) { onReturnedChange(!isReturned) }
-                .padding(vertical = 4.dp),
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .toggleable(
+                    value = isReturned,
+                    role = Role.Checkbox,
+                    onValueChange = onReturnedChange,
+                )
+                .padding(horizontal = 4.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Checkbox(
@@ -120,9 +136,9 @@ fun ItemFormContent(
             )
         }
 
-        if (errorMessageResId != null) {
+        if (formError == FormError.NotFound) {
             Text(
-                text = stringResource(errorMessageResId),
+                text = stringResource(formError.messageResId()),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.fillMaxWidth(),

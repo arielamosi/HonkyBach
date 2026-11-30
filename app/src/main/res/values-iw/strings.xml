@@ -42,5 +42,5 @@
 
     <!-- Delete confirmation -->
     <string name="delete_dialog_title">למחוק את הפריט?</string>
-    <string name="delete_dialog_message">להסיר את "%1$s" מהלוח? לא ניתן לבטל פעולה זו.</string>
+    <string name="delete_dialog_message">להסיר את \"%1$s\" מהלוח? לא ניתן לבטל פעולה זו.</string>
 </resources>

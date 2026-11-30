@@ -124,26 +124,71 @@ class LostFoundRepositoryTest {
     }
 
     @Test
-    fun update_sameIdWithChangedFields_succeeds() {
+    fun update_trimsFieldsAndAllowsWhitespacePaddedSameId() {
         val original = sampleItem(id = "LF-1", title = "Wallet")
         val repository = LostFoundRepository(listOf(original))
 
-        val updated = original.copy(title = "Leather Wallet", location = "Main Gate")
-        val result = repository.update(originalId = "LF-1", updatedItem = updated)
+        val result = repository.update(
+            originalId = "LF-1",
+            updatedItem = LostFoundItem(
+                id = "  LF-1  ",
+                title = "  Leather Wallet  ",
+                phone = "  050-222-3333  ",
+                location = "  Main Gate  ",
+                isReturned = true,
+            ),
+        )
 
         assertEquals(RepositoryResult.Success, result)
-        assertEquals(updated, repository.findById("LF-1"))
+        assertEquals(
+            LostFoundItem(
+                id = "LF-1",
+                title = "Leather Wallet",
+                phone = "050-222-3333",
+                location = "Main Gate",
+                isReturned = true,
+            ),
+            repository.findById("LF-1"),
+        )
     }
 
     @Test
-    fun update_collidingNewId_returnsDuplicateIdAndKeepsOriginal() {
+    fun update_blankTitle_returnsBlankTitleAndLeavesListUnchanged() {
+        val original = sampleItem(id = "LF-1", title = "Keys")
+        val repository = LostFoundRepository(listOf(original))
+
+        val result = repository.update(
+            originalId = "LF-1",
+            updatedItem = original.copy(title = "   "),
+        )
+
+        assertEquals(RepositoryResult.BlankTitle, result)
+        assertEquals(listOf(original), repository.items.value)
+    }
+
+    @Test
+    fun update_blankId_returnsBlankIdAndLeavesListUnchanged() {
+        val original = sampleItem(id = "LF-1", title = "Keys")
+        val repository = LostFoundRepository(listOf(original))
+
+        val result = repository.update(
+            originalId = "LF-1",
+            updatedItem = original.copy(id = "   "),
+        )
+
+        assertEquals(RepositoryResult.BlankId, result)
+        assertEquals(listOf(original), repository.items.value)
+    }
+
+    @Test
+    fun update_collidingNewIdIncludingWhitespace_returnsDuplicateIdAndKeepsOriginal() {
         val first = sampleItem(id = "LF-1", title = "First")
         val second = sampleItem(id = "LF-2", title = "Second")
         val repository = LostFoundRepository(listOf(first, second))
 
         val result = repository.update(
             originalId = "LF-1",
-            updatedItem = first.copy(id = "LF-2", title = "Renamed"),
+            updatedItem = first.copy(id = "  LF-2  ", title = "Renamed"),
         )
 
         assertEquals(RepositoryResult.DuplicateId, result)
@@ -163,6 +208,20 @@ class LostFoundRepositoryTest {
     }
 
     @Test
+    fun update_matchesByIdEvenAfterListReordersWithPrepend() {
+        val original = sampleItem(id = "LF-1", title = "Original")
+        val repository = LostFoundRepository(listOf(original))
+        repository.add(sampleItem(id = "LF-2", title = "Prepended"))
+
+        val updated = original.copy(id = "LF-10", title = "Updated")
+        val result = repository.update(originalId = "LF-1", updatedItem = updated)
+
+        assertEquals(RepositoryResult.Success, result)
+        assertEquals(listOf("LF-2", "LF-10"), repository.items.value.map { it.id })
+        assertEquals("Updated", repository.findById("LF-10")?.title)
+    }
+
+    @Test
     fun delete_existingItem_removesOnlyThatItem() {
         val first = sampleItem(id = "LF-1")
         val second = sampleItem(id = "LF-2")
@@ -173,6 +232,17 @@ class LostFoundRepositoryTest {
         assertEquals(RepositoryResult.Success, result)
         assertNull(repository.findById("LF-1"))
         assertEquals(listOf(second), repository.items.value)
+    }
+
+    @Test
+    fun delete_lastRemainingItem_leavesEmptyList() {
+        val onlyItem = sampleItem(id = "LF-1")
+        val repository = LostFoundRepository(listOf(onlyItem))
+
+        val result = repository.delete("LF-1")
+
+        assertEquals(RepositoryResult.Success, result)
+        assertTrue(repository.items.value.isEmpty())
     }
 
     @Test

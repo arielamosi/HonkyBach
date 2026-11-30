@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.colman.lostfound.R
@@ -81,6 +82,7 @@ fun ItemDetailsScreen(
                     text = stringResource(R.string.item_not_found_message),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
                 )
             }
         } else {
@@ -98,6 +100,7 @@ fun ItemDetailsScreen(
                 Text(
                     text = item.title,
                     style = MaterialTheme.typography.headlineSmall,
+                    textAlign = TextAlign.Center,
                 )
 
                 StatusBadge(isReturned = item.isReturned)

@@ -15,9 +15,7 @@
         <activity
             android:name=".ui.list.ItemsListActivity"
             android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LostFound"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.LostFound">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -35,8 +33,7 @@
             android:name=".ui.details.ItemDetailsActivity"
             android:exported="false"
             android:label="@string/item_details_title"
-            android:theme="@style/Theme.LostFound"
-            android:windowSoftInputMode="adjustResize" />
+            android:theme="@style/Theme.LostFound" />
 
         <activity
             android:name=".ui.edit.EditItemActivity"
