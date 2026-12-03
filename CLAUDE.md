@@ -42,8 +42,9 @@ Android app for Colman College 681180 (Assignment 2). The spec is `SPEC.md`. Rea
 - All user-visible strings belong in `res/values/strings.xml` and `res/values-iw/strings.xml` (no hardcoded user-facing strings in Kotlin; escape literal quotes as `\"`).
 - Show saved item identity (not unsaved form text) in destructive confirmation dialogs.
 - Use `start`/`end` padding and arrangement, never `left`/`right`, so Hebrew RTL works properly.
-- Use Material 3 theme colors and typography; support light and dark mode.
-- Every screen composable has a `@Preview`.
+- Use Material 3 theme colors (brand light/dark schemes, no dynamic color), typography, shapes (`MaterialTheme.shapes`), and spacing (`MaterialTheme.spacing`); no `Color(0x…)`, `…sp`, `RoundedCornerShape(…)`, or invented spacing `.dp` literals outside `ui/theme/`.
+- Cap content width to `ContentMaxWidth` (`600.dp`) and center it on wide screens / tablets.
+- Every screen composable has `@ThemePreviews` (`ui/preview/ThemePreviews.kt`) covering light, dark, Hebrew, 200% font scale, 320 dp phone, and tablet.
 
 ## Lifecycle rules
 - Every register has its matching unregister (`LifecycleStartEffect` / `onStopOrDispose`).

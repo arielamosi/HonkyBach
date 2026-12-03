@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Checkbox
@@ -34,13 +35,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.colman.lostfound.R
 import com.colman.lostfound.model.LostFoundItem
 import com.colman.lostfound.model.SampleItems
 import com.colman.lostfound.ui.components.ItemPicture
+import com.colman.lostfound.ui.preview.ThemePreviews
+import com.colman.lostfound.ui.theme.ContentMaxWidth
+import com.colman.lostfound.ui.theme.FabBottomClearance
 import com.colman.lostfound.ui.theme.LostFoundTheme
+import com.colman.lostfound.ui.theme.spacing
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,6 +55,8 @@ fun ItemsListScreen(
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val spacing = MaterialTheme.spacing
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -72,19 +78,20 @@ fun ItemsListScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(24.dp),
+                    .padding(spacing.xl),
             )
         } else {
             val layoutDirection = LocalLayoutDirection.current
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
-                    start = innerPadding.calculateStartPadding(layoutDirection) + 16.dp,
-                    end = innerPadding.calculateEndPadding(layoutDirection) + 16.dp,
-                    top = innerPadding.calculateTopPadding() + 8.dp,
-                    bottom = innerPadding.calculateBottomPadding() + 88.dp,
+                    start = innerPadding.calculateStartPadding(layoutDirection) + spacing.l,
+                    end = innerPadding.calculateEndPadding(layoutDirection) + spacing.l,
+                    top = innerPadding.calculateTopPadding() + spacing.s,
+                    bottom = innerPadding.calculateBottomPadding() + FabBottomClearance,
                 ),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing.m),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 items(
                     items = items,
@@ -94,6 +101,9 @@ fun ItemsListScreen(
                         item = item,
                         onRowClick = { onItemClick(item.id) },
                         onToggleReturned = { onToggleReturned(item.id) },
+                        modifier = Modifier
+                            .widthIn(max = ContentMaxWidth)
+                            .fillMaxWidth(),
                     )
                 }
             }
@@ -108,16 +118,17 @@ private fun LostFoundItemRow(
     onToggleReturned: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val spacing = MaterialTheme.spacing
     val checkboxLabel = stringResource(R.string.cd_returned_checkbox, item.title)
 
     ElevatedCard(
         onClick = onRowClick,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = spacing.m, vertical = spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ItemPicture(
@@ -125,17 +136,17 @@ private fun LostFoundItemRow(
                 contentDescription = null,
             )
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(spacing.m))
 
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing.xs),
             ) {
                 Text(
                     text = item.title,
                     style = MaterialTheme.typography.titleMedium,
                     textDecoration = if (item.isReturned) TextDecoration.LineThrough else TextDecoration.None,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
@@ -160,13 +171,16 @@ private fun LostFoundItemRow(
 
 @Composable
 private fun EmptyItemsState(modifier: Modifier = Modifier) {
+    val spacing = MaterialTheme.spacing
+
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center,
     ) {
         Column(
+            modifier = Modifier.widthIn(max = ContentMaxWidth),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing.s),
         ) {
             ItemPicture(
                 size = 96.dp,
@@ -187,7 +201,7 @@ private fun EmptyItemsState(modifier: Modifier = Modifier) {
     }
 }
 
-@Preview(showBackground = true)
+@ThemePreviews
 @Composable
 private fun ItemsListScreenPreview() {
     LostFoundTheme {
@@ -200,7 +214,7 @@ private fun ItemsListScreenPreview() {
     }
 }
 
-@Preview(showBackground = true)
+@ThemePreviews
 @Composable
 private fun ItemsListScreenEmptyPreview() {
     LostFoundTheme {
