@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lost &amp; Found</string>
+
+    <!-- Screen titles -->
+    <string name="items_list_title">Lost &amp; Found</string>
+    <string name="new_item_title">New Item</string>
+    <string name="item_details_title">Item Details</string>
+    <string name="edit_item_title">Edit Item</string>
+
+    <!-- Actions & navigation -->
+    <string name="action_back">Back</string>
+    <string name="action_add_item">Report new item</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Item fields -->
+    <string name="field_title">Title</string>
+    <string name="field_id">Item ID</string>
+    <string name="field_phone">Contact Phone</string>
+    <string name="field_location">Location</string>
+    <string name="field_returned">Marked as returned</string>
+    <string name="label_id_prefix">ID: %1$s</string>
+    <string name="label_not_provided">Not provided</string>
+
+    <!-- Status -->
+    <string name="status_returned">Returned</string>
+    <string name="status_open">Still lost / found</string>
+    <string name="cd_item_picture">Item picture</string>
+    <string name="cd_returned_checkbox">Toggle returned status for %1$s</string>
+
+    <!-- Empty & error states -->
+    <string name="empty_list_title">No reported items</string>
+    <string name="empty_list_subtitle">Tap + to report a lost or found item.</string>
+    <string name="item_not_found_message">This item could not be found.</string>
+    <string name="error_blank_title">Please enter a title.</string>
+    <string name="error_blank_id">Please enter an item ID.</string>
+    <string name="error_duplicate_id">An item with this ID already exists.</string>
+    <string name="error_item_not_found">The item no longer exists.</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_dialog_title">Delete item?</string>
+    <string name="delete_dialog_message">Remove \"%1$s\" from the board? This cannot be undone.</string>
+</resources>

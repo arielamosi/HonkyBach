@@ -17,3 +17,4 @@ local.properties
 *.keystore
 *.jks
 google-services.json
+docs/COURSE_GUIDE.md
