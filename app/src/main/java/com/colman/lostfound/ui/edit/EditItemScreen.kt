@@ -17,10 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import com.colman.lostfound.R
 import com.colman.lostfound.ui.components.FormError
 import com.colman.lostfound.ui.components.ItemFormContent
+import com.colman.lostfound.ui.preview.ThemePreviews
 import com.colman.lostfound.ui.theme.LostFoundTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,7 +108,7 @@ fun EditItemScreen(
     }
 }
 
-@Preview(showBackground = true)
+@ThemePreviews
 @Composable
 private fun EditItemScreenPreview() {
     LostFoundTheme {
