@@ -39,7 +39,7 @@ All items live in memory inside `LostFoundRepository`, owned by `LostFoundApplic
 5. Run the `app` configuration on an emulator (API 33+) or physical Android device.
 
 ## Screen Recording (1–3 minutes)
-- **Video link:** `TODO: Paste link to 1–3 minute screen recording (do not commit the video file)`
+- **Video link:** [Watch Assignment 2 Demo (Google Drive)](https://drive.google.com/file/d/155aupqXREAN4dHk0Jb1ISNbPTB77lPOy/view?usp=sharing)
 
 ## Project Documents
 - `SPEC.md` — Specification (committed before code)
