@@ -7,7 +7,7 @@
 - אלון גנות / Alon Ganot
 
 ## AI Tools Used
-- Coding agents (Claude Code / T3 Code) were used to help draft `SPEC.md`, `CLAUDE.md`, scaffold the Android Gradle project from the course starter, implement the in-memory repository, Compose screens, Activities, and unit tests.
+- **Gemini (Antigravity)** running in **T3 Code** was used to help draft `SPEC.md` and `CLAUDE.md`, scaffold the Android Gradle project from the course starter, implement the in-memory repository (`LostFoundRepository`), Material 3 theme, Compose screens, four Activities, `@ThemePreviews`, and unit tests (`LostFoundRepositoryTest`), as well as assist with code review, lint fixes, and repository documentation.
 
 ## How AI Output Was Verified
 - Every file was reviewed against `SPEC.md`, `CLAUDE.md`, and the Colman 681180 Kotlin/Compose/Lifecycle checklists.
